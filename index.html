@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Earning Hub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0f172a;
+            color: #f8fafc;
+            line-height: 1.6;
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: #1e293b;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid #6366f1;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #6366f1;
+        }
+
+        .logo i {
+            color: #ec4899;
+            margin-right: 8px;
+        }
+
+        .nav-btn {
+            background: linear-gradient(135deg, #6366f1, #ec4899);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 120px 20px 60px;
+            background: radial-gradient(circle at top, rgba(99,102,241,0.1), transparent);
+        }
+
+        .live-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(16,185,129,0.1);
+            color: #10b981;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .pulse {
+            width: 8px;
+            height: 8px;
+            background: #10b981;
+            border-radius: 50%;
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #fff, #6366f1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            color: #94a3b8;
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            font-size: 15px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #6366f1, #ec4899);
+            color: white;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid #6366f1;
+        }
+
+        /* Stats */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .stat-box {
+            background: #1e293b;
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid #334155;
+        }
+
+        .stat-box i {
+            font-size: 28px;
+            color: #6366f1;
+            margin-bottom: 10px;
+        }
+
+        .stat-box h3 {
+            font-size: 24px;
+            color: #10b981;
+            font-weight: 800;
+        }
+
+        .stat-box p {
+            color: #94a3b8;
+            font-size: 13px;
+            margin: 0;
+        }
+
+        /* How It Works */
+        .how {
+            padding: 60px 20px;
+            background: #1e293b;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #94a3b8;
+            margin-bottom: 40px;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .step {
+            background: #0f172a;
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid #334155;
+            text-align: center;
+        }
+
+        .step-num {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #6366f1, #ec4899);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: bold;
+            margin: 0 auto 20px;
+        }
+
+        .step h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .step p {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        /* Earning Section */
+        .earn {
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .main-card {
+            background: #1e293b;
+            border: 2px solid #334155;
+            border-radius: 24px;
+            padding: 40px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .main-card h2 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .main-card > p {
+            color: #94a3b8;
+            margin-bottom: 30px;
+        }
+
+        .video-box {
+            background: #0f172a;
+            border: 2px dashed #334155;
+            border-radius: 20px;
+            padding: 50px;
+            margin-bottom: 30px;
+        }
+
+        .video-box.active {
+            border-color: #6366f1;
+            border-style: solid;
+            background: rgba(99,102,241,0.05);
+        }
+
+        .play-btn {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #6366f1, #ec4899);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 40px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(99,102,241,0.4);
+        }
+
+        .play-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .timer {
+            font-size: 56px;
+            font-weight: 800;
+            color: #6366f1;
+            display: none;
+            margin: 20px 0;
+        }
+
+        .status {
+            color: #94a3b8;
+            margin-top: 15px;
+        }
+
+        .earning {
+            display: none;
+            background: rgba(16,185,129,0.2);
+            color: #10b981;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 20px;
+            margin-top: 20px;
+        }
+
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .stat-item {
+            background: #0f172a;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        .stat-item h4 {
+            font-size: 32px;
+            color: #6366f1;
+            font-weight: 800;
+        }
+
+        .stat-item p {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        /* Features */
+        .features {
+            padding: 60px 20px;
+            background: #1e293b;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            max-width: 1000px;
+            margin: 40px auto 0;
+        }
+
+        .feature {
+            background: #0f172a;
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid #334155;
+            text-align: center;
+        }
+
+        .feature i {
+            font-size: 40px;
+            color: #6366f1;
+            margin-bottom: 15px;
+        }
+
+        .feature h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .feature p {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        /* Withdraw */
+        .withdraw {
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .withdraw-card {
+            background: #1e293b;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .withdraw-card h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .withdraw-card p {
+            color: #94a3b8;
+            margin-bottom: 25px;
+        }
+
+        .payments {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .pay-option {
+            background: #0f172a;
+            border: 2px solid #334155;
+            padding: 15px 25px;
+            border-radius: 10px;
+            color: #94a3b8;
+            font-weight: 600;
+        }
+
+        .pay-option.active {
+            border-color: #6366f1;
+            color: #6366f1;
+        }
+
+        .min {
+            display: inline-block;
+            background: rgba(245,158,11,0.1);
+            color: #f59e0b;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        /* Footer */
+        .footer {
+            background: #1e293b;
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 1px solid #334155;
+        }
+
+        .footer p {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #1e293b;
+            border: 2px solid #334155;
+            border-radius: 20px;
+            padding: 40px;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .modal-content h2 {
+            margin-bottom: 20px;
+        }
+
+        .modal-content input {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 15px;
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            color: white;
+            font-size: 16px;
+        }
+
+        .modal-content button {
+            width: 100%;
+            padding: 15px;
+            font-size: 16px;
+        }
+
+        .switch {
+            margin-top: 20px;
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        .switch a {
+            color: #6366f1;
+            text-decoration: none;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #1e293b;
+            border-left: 4px solid #10b981;
+            padding: 15px 30px;
+            border-radius: 10px;
+            opacity: 0;
+            transition: all 0.3s;
+            z-index: 3000;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 32px; }
+            .stats { grid-template-columns: repeat(2, 1fr); }
+            .steps { grid-template-columns: 1fr; }
+            .grid { grid-template-columns: 1fr; }
+            .stats-row { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">Welcome!</div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo"><i class="fas fa-bolt"></i> Smart Earning Hub</div>
+        <div>
+            <span id="navBalance" class="hidden" style="color: #10b981; font-weight: bold; margin-right: 15px;">$0.00</span>
+            <button class="nav-btn" id="loginBtn" onclick="openModal()">Get Started</button>
+            <button class="btn-outline hidden" id="logoutBtn" onclick="logout()" style="padding: 10px 20px;">Logout</button>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="live-badge">
+            <span class="pulse"></span>
+            <span id="liveUsers">2,847</span> users earning now
+        </div>
+        <h1>Watch Ads & Earn Real Money</h1>
+        <p>The simplest way to make money online. No skills needed. Just watch ads and get paid.</p>
+        <div class="btn-group">
+            <button class="btn btn-primary" onclick="openModal()">Start Earning - Get $3 Free</button>
+            <button class="btn btn-outline" onclick="document.getElementById('earn').scrollIntoView({behavior: 'smooth'})">Try Demo</button>
+        </div>
+        <div class="stats">
+            <div class="stat-box">
+                <i class="fas fa-dollar-sign"></i>
+                <h3>$500K+</h3>
+                <p>Total Paid</p>
+            </div>
+            <div class="stat-box">
+                <i class="fas fa-users"></i>
+                <h3>50K+</h3>
+                <p>Happy Users</p>
+            </div>
+            <div class="stat-box">
+                <i class="fas fa-play-circle"></i>
+                <h3>2.5M+</h3>
+                <p>Ads Watched</p>
+            </div>
+            <div class="stat-box">
+                <i class="fas fa-star"></i>
+                <h3>4.9★</h3>
+                <p>App Rating</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how">
+        <h2 class="section-title">How It Works</h2>
+        <p class="section-subtitle">Get started in 3 easy steps. No complicated setup.</p>
+        <div class="steps">
+            <div class="step">
+                <div class="step-num">1</div>
+                <h3>Create Account</h3>
+                <p>Sign up for free in 30 seconds. Get $3 welcome bonus instantly.</p>
+            </div>
+            <div class="step">
+                <div class="step-num">2</div>
+                <h3>Watch Ads</h3>
+                <p>Watch short 30-second video ads. Earn $0.03-$0.15 per ad instantly.</p>
+            </div>
+            <div class="step">
+                <div class="step-num">3</div>
+                <h3>Withdraw Money</h3>
+                <p>Request payout when you reach $5. Get paid within 24 hours.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Earn Section -->
+    <section class="earn" id="earn">
+        <div class="main-card">
+            <h2>Your Earning Dashboard</h2>
+            <p>Watch ads and see your balance grow in real-time</p>
+            
+            <div class="video-box" id="videoBox">
+                <button class="play-btn" id="playBtn" onclick="startAd()">
+                    <i class="fas fa-play"></i>
+                </button>
+                <div class="timer" id="timer">30</div>
+                <div class="status" id="status">Click play to start watching ads</div>
+                <div class="earning" id="earning">+$0.00</div>
+            </div>
+            
+            <div class="stats-row">
+                <div class="stat-item">
+                    <h4 id="adsToday">0</h4>
+                    <p>Ads Today</p>
+                </div>
+                <div class="stat-item">
+                    <h4 id="earnedToday">$0.00</h4>
+                    <p>Earned Today</p>
+                </div>
+                <div class="stat-item">
+                    <h4>50</h4>
+                    <p>Daily Limit</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features">
+        <h2 class="section-title">Why Choose Us</h2>
+        <p class="section-subtitle">Everything you need to earn money online</p>
+        <div class="grid">
+            <div class="feature">
+                <i class="fas fa-bolt"></i>
+                <h3>Instant Earnings</h3>
+                <p>Money added immediately after each ad. No waiting.</p>
+            </div>
+            <div class="feature">
+                <i class="fas fa-shield-alt"></i>
+                <h3>100% Secure</h3>
+                <p>Bank-level encryption protects your data.</p>
+            </div>
+            <div class="feature">
+                <i class="fas fa-money-bill-wave"></i>
+                <h3>Fast Withdrawals</h3>
+                <p>Get paid within 24 hours. Multiple methods.</p>
+            </div>
+            <div class="feature">
+                <i class="fas fa-gift"></i>
+                <h3>$3 Welcome Bonus</h3>
+                <p>Free money just for signing up.</p>
+            </div>
+            <div class="feature">
+                <i class="fas fa-users"></i>
+                <h3>Refer & Earn</h3>
+                <p>Earn $2.50 per referral + 10% lifetime.</p>
+            </div>
+            <div class="feature">
+                <i class="fas fa-headset"></i>
+                <h3>24/7 Support</h3>
+                <p>Always here to help you.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Withdraw -->
+    <section class="withdraw">
+        <div class="withdraw-card">
+            <h3><i class="fas fa-wallet" style="color: #10b981;"></i> Instant Withdrawals</h3>
+            <p>Choose your preferred payment method. Minimum only $5.</p>
+            <div class="payments">
+                <div class="pay-option active">PayPal</div>
+                <div class="pay-option">Payoneer</div>
+                <div class="pay-option">Crypto</div>
+                <div class="pay-option">Bank</div>
+            </div>
+            <div class="min">
+                <i class="fas fa-info-circle"></i> Minimum: $5.00
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 Smart Earning Hub. All rights reserved. | Made with <i class="fas fa-heart" style="color: #ef4444;"></i> for earners worldwide.</p>
+    </footer>
+
+    <!-- Modal -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <h2 id="modalTitle">Get Started</h2>
+            <input type="text" id="userName" placeholder="Full Name">
+            <input type="email" id="userEmail" placeholder="Email Address" required>
+            <input type="password" id="userPass" placeholder="Password (min 6 chars)" minlength="6" required>
+            <button class="btn btn-primary" onclick="register()">Create Account & Get $3</button>
+            <div class="switch">
+                <span id="switchText">Already have account?</span>
+                <a href="#" onclick="toggleLogin()">Login</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // User data
+        var user = null;
+        var isLogin = false;
+        var watching = false;
+        var timerInterval = null;
+
+        // Check saved user
+        if(localStorage.getItem('seh_user')) {
+            user = JSON.parse(localStorage.getItem('seh_user'));
+            showUser();
+        }
+
+        // Live users counter
+        setInterval(function() {
+            var base = 2847;
+            var change = Math.floor(Math.random() * 100) - 50;
+            document.getElementById('liveUsers').textContent = base + change;
+        }, 5000);
+
+        // Modal functions
+        function openModal() {
+            document.getElementById('modal').classList.add('show');
+            isLogin = false;
+            updateModal();
+        }
+
+        function toggleLogin() {
+            isLogin = !isLogin;
+            updateModal();
+            return false;
+        }
+
+        function updateModal() {
+            document.getElementById('modalTitle').textContent = isLogin ? 'Welcome Back' : 'Get Started';
+            document.getElementById('userName').style.display = isLogin ? 'none' : 'block';
+            document.querySelector('.modal-content button').textContent = isLogin ? 'Login' : 'Create Account & Get $3';
+            document.getElementById('switchText').textContent = isLogin ? "Don't have account?" : "Already have account?";
+        }
+
+        // Close modal on outside click
+        document.getElementById('modal').onclick = function(e) {
+            if(e.target === this) this.classList.remove('show');
+        };
+
+        // Register/Login
+        function register() {
+            var name = document.getElementById('userName').value;
+            var email = document.getElementById('userEmail').value;
+            var pass = document.getElementById('userPass').value;
+            
+            if(!email || !pass) {
+                showToast('Please fill all fields', true);
+                return;
+            }
+            
+            if(!isLogin && !name) {
+                showToast('Please enter your name', true);
+                return;
+            }
+
+            if(isLogin) {
+                user = {
+                    name: 'Alex Johnson',
+                    email: email,
+                    balance: 12.50,
+                    adsToday: 8,
+                    earnedToday: 0.64
+                };
+                showToast('Welcome back, Alex!');
+            } else {
+                user = {
+                    name: name,
+                    email: email,
+                    balance: 3.00,
+                    adsToday: 0,
+                    earnedToday: 0
+                };
+                showToast('Welcome! $3.00 bonus added!');
+            }
+            
+            localStorage.setItem('seh_user', JSON.stringify(user));
+            document.getElementById('modal').classList.remove('show');
+            showUser();
+        }
+
+        function showUser() {
+            document.getElementById('loginBtn').classList.add('hidden');
+            document.getElementById('logoutBtn').classList.remove('hidden');
+            document.getElementById('navBalance').classList.remove('hidden');
+            document.getElementById('navBalance').textContent = '$' + user.balance.toFixed(2);
+            updateStats();
+        }
+
+        function logout() {
+            localStorage.removeItem('seh_user');
+            location.reload();
+        }
+
+        // Ad watching
+        function startAd() {
+            if(!user) {
+                openModal();
+                return;
+            }
+            
+            if(user.adsToday >= 50) {
+                showToast('Daily limit reached! Come back tomorrow.', true);
+                return;
+            }
+            
+            if(watching) return;
+
+            watching = true;
+            var timeLeft = 30;
+            var earn = (Math.random() * 0.12 + 0.03).toFixed(2);
+            
+            document.getElementById('videoBox').classList.add('active');
+            document.getElementById('playBtn').classList.add('hidden');
+            document.getElementById('timer').style.display = 'block';
+            document.getElementById('status').textContent = 'Watching ad... Do not close';
+            document.getElementById('earning').textContent = '+$' + earn;
+
+            timerInterval = setInterval(function() {
+                timeLeft--;
+                document.getElementById('timer').textContent = timeLeft;
+                
+                if(timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    finishAd(parseFloat(earn));
+                }
+            }, 1000);
+        }
+
+        function finishAd(amount) {
+            watching = false;
+            
+            user.balance += amount;
+            user.adsToday++;
+            user.earnedToday += amount;
+            localStorage.setItem('seh_user', JSON.stringify(user));
+            
+            document.getElementById('videoBox').classList.remove('active');
+            document.getElementById('timer').style.display = 'none';
+            document.getElementById('playBtn').classList.remove('hidden');
+            document.getElementById('status').innerHTML = '<span style="color: #10b981; font-weight: bold;"><i class="fas fa-check"></i> +$' + amount.toFixed(2) + ' earned!</span>';
+            document.getElementById('earning').style.display = 'inline-block';
+            
+            showUser();
+            showToast('+$' + amount.toFixed(2) + ' added!');
+            
+            setTimeout(function() {
+                document.getElementById('earning').style.display = 'none';
+                document.getElementById('status').textContent = 'Click play to watch next ad';
+            }, 3000);
+        }
+
+        function updateStats() {
+            if(!user) return;
+            document.getElementById('adsToday').textContent = user.adsToday;
+            document.getElementById('earnedToday').textContent = '$' + user.earnedToday.toFixed(2);
+        }
+
+        // Toast
+        function showToast(msg, error) {
+            var toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.style.borderLeftColor = error ? '#ef4444' : '#10b981';
+            toast.classList.add('show');
+            setTimeout(function() {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+    </script>
+
+</body>
+</html>
